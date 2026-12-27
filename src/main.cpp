@@ -1255,7 +1255,7 @@ void printHelp(const char* exe)
         << "  --loop              视频循环播放\n"
         << "  --calibrate         启动后立即开始标定\n"
         << "  --no-voice          关闭语音\n"
-        << "  --no-display        不创建窗口（自动化测试）\n"
+        << "  --no-display        不创建窗口（自动化测试；--no-gui 为兼容别名）\n"
         << "  --snapshot <path>   保存标注画面；未给 --frames 时默认 1 帧\n"
         << "  --password-file <p> 密码记录路径（默认当前用户数据目录）\n"
         << "  --camera-test       摄像头自检（不加载 Haar、不开窗口）\n"
@@ -1873,7 +1873,7 @@ int main(int argc, char** argv)
             loopVideo = true;
         } else if (a == "--no-voice") {
             noVoice = true;
-        } else if (a == "--no-display") {
+        } else if (a == "--no-display" || a == "--no-gui") {
             noDisplay = true;
         } else if (a == "--camera-test") {
             cameraTest = true;
