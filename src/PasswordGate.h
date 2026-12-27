@@ -1,18 +1,19 @@
 #pragma once
+
 #include <string>
 
-// 【任务5】密码输入
-// demo 只做内存比对，密码写死为 "1234"
-// 扩展方向：改存文件/数据库、加盐哈希、支持修改密码等
+// 四位密码缓冲与校验。演示程序，密码明文保存在内存里。
 class PasswordGate {
 public:
-    static const int kLen = 4; // 固定 4 位密码
+    static constexpr int kLen = 4;
+    static constexpr int kGranted = 1;
+    static constexpr int kDenied = 2;
 
-    // 追加一位数字（0-9），满了就自动校验
     void inputDigit(char d);
+    void backspace();
     void clear();
 
-    // 校验结果：0=还没输完 1=正确 2=错误
+    // 0 = 输入中，1 = 正确，2 = 错误。
     int state() const { return state_; }
     const std::string& entered() const { return buf_; }
 
